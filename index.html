@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommendation System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <style>
+        body { margin: 0; background: #111; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; color: white;}
+        .player-container { width: 100%; max-width: 800px; aspect-ratio: 16 / 9; background: #000; }
+        video { width: 100%; height: 100%; }
+    </style> -->
+</head>
+<body>
+  <h1>Movies and tv series recommendations</h1>
+    <div class="movie">
+      <h2>Enter a movie tmdb ID to get recommendations:</h2>
+        <form id="movie_form">
+            <div class="form-group">
+                <input type="text" id="movie_input" placeholder="Enter a movie tmdb ID..." required>
+                <button type="submit">Get Recommendations</button>
+            </div>
+        </form>
+        <div id="recommendations"></div>
+    </div>
+    <div class="tv-series">
+      <h2>Enter a tv series tmdb ID to get recommendations:</h2>
+        <form id="tv_series_form">
+            <div class="form-group">
+                <input type="text" id="tv_series_input" placeholder="Enter a tv series tmdb ID..." required>
+                <button type="submit">Get Recommendations</button>
+            </div>
+        </form>
+        <div id="tv_recommendations"></div>
+    </div>
+    <!-- <div id="status">Enter a movie or TV series and submit to load the stream.</div>
+    <div class="player-container" id="playerCard" style="display: none;">
+        <video id="video" controls autoplay playsinline></video>
+    </div>
+     <script>
+        const video = document.getElementById('video');
+        const statusDiv = document.getElementById('status');
+        const playerCard = document.getElementById('playerCard');
+        const movieForm = document.getElementById('movie_form');
+        const tvSeriesForm = document.getElementById('tv_series_form');
+        const movieInput = document.getElementById('movie_input');
+        const tvSeriesInput = document.getElementById('tv_series_input');
+
+        function initializePlayer(src) {
+            if (Hls.isSupported()) {
+                const hls = new Hls();
+                hls.loadSource(src);
+                hls.attachMedia(video);
+            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                video.src = src;
+            }
+        }
+
+        function requestStream(query, type) {
+            statusDiv.innerText = `Requesting ${type} stream...`;
+            statusDiv.style.display = 'block';
+            playerCard.style.display = 'none';
+
+            axios.get('http://localhost:3000/api/get-stream', {
+                params: { query, type }
+            })
+                .then(response => {
+                    if (response.data && response.data.streamUrl) {
+                        const videoSrc = response.data.streamUrl;
+                        statusDiv.style.display = 'none';
+                        playerCard.style.display = 'block';
+                        initializePlayer(videoSrc);
+                    } else {
+                        statusDiv.innerText = 'Unable to load stream from server.';
+                        playerCard.style.display = 'none';
+                    }
+                })
+                .catch(error => {
+                    statusDiv.innerText = 'Failed to load live video stream.';
+                    playerCard.style.display = 'none';
+                    console.error(error);
+                });
+        }
+
+        movieForm.addEventListener('submit', event => {
+            event.preventDefault();
+            requestStream(movieInput.value.trim(), 'movie');
+        });
+
+        tvSeriesForm.addEventListener('submit', event => {
+            event.preventDefault();
+            requestStream(tvSeriesInput.value.trim(), 'tv series');
+        });
+    </script> -->
+
+    <script src="script.js"></script>
+</body>
+</html>

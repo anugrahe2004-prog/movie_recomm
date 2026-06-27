@@ -1,0 +1,9 @@
+#node dependencies
+server/node_modules/
+
+.env
+.env.local
+
+#os generated files
+.DS_Store
+Thumbs.db
